@@ -1,0 +1,15 @@
+[Unit]
+Description=Email Manager Discord Bot
+After=network.target
+
+[Service]
+Type=simple
+User=mailbot
+WorkingDirectory=/opt/mail-bot
+EnvironmentFile=/opt/mail-bot/.env
+ExecStart=/usr/bin/python3 /opt/mail-bot/mail-bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
